@@ -1,7 +1,7 @@
 # ---- Stage 1: The Build Environment ----
 # Use an official, lightweight Node.js image.
 # Pinning the version ensures consistent builds across all environments.
-FROM node:18-lts-alpine AS builder
+FROM node:20-slim AS builder
 
 ARG BUILD_COMMAND=build
 
