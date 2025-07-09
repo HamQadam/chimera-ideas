@@ -31,13 +31,13 @@ jobs:
         run: |
           if [[ "${GITEA_REF}" == "refs/heads/main" ]]; then
             echo "TAG=latest" >> $GITHUB_OUTPUT
-            echo "BUILD_COMMAND=build:latest" >> $GITHUB_OUTPUT
+            echo "BUILD_COMMAND=build:production" >> $GITHUB_OUTPUT
           elif [[ "${GITEA_REF}" == "refs/heads/develop" ]]; then
             echo "TAG=staging" >> $GITHUB_OUTPUT
             echo "BUILD_COMMAND=build:staging" >> $GITHUB_OUTPUT
           else
             echo "TAG=dev" >> $GITHUB_OUTPUT
-            echo "BUILD_COMMAND=build:dev" >> $GITHUB_OUTPUT
+            echo "BUILD_COMMAND=build:staging" >> $GITHUB_OUTPUT
           fi
       
 
