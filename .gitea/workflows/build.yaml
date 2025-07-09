@@ -36,7 +36,7 @@ jobs:
             echo "TAG=staging" >> $GITHUB_OUTPUT
             echo "BUILD_COMMAND=build:staging" >> $GITHUB_OUTPUT
           else
-            echo "TAG=dev" >> $GITHUB_OUTPUT
+            echo "TAG=staging" >> $GITHUB_OUTPUT
             echo "BUILD_COMMAND=build:staging" >> $GITHUB_OUTPUT
           fi
       
