@@ -5,6 +5,9 @@ on:
     branches:
       - main
       - develop
+    tags:
+      - latest
+      - staging
 
 jobs:
   build:
@@ -23,16 +26,20 @@ jobs:
           username: ${{ secrets.REGISTRY_USERNAME }}
           password: ${{ secrets.REGISTRY_PASSWORD }}
 
-      - name: Set Image Tag
+      - name: Set Image Tag and Build Arg
         id: vars
         run: |
           if [[ "${GITEA_REF}" == "refs/heads/main" ]]; then
             echo "TAG=latest" >> $GITHUB_OUTPUT
+            echo "BUILD_COMMAND=build:latest" >> $GITHUB_OUTPUT
           elif [[ "${GITEA_REF}" == "refs/heads/develop" ]]; then
             echo "TAG=staging" >> $GITHUB_OUTPUT
+            echo "BUILD_COMMAND=build:staging" >> $GITHUB_OUTPUT
           else
             echo "TAG=dev" >> $GITHUB_OUTPUT
+            echo "BUILD_COMMAND=build:dev" >> $GITHUB_OUTPUT
           fi
+      
 
       - name: Build and Push
         uses: docker/build-push-action@v5
@@ -40,3 +47,6 @@ jobs:
           context: .
           push: true
           tags: registry.cityscape.ir/chimera-ideas:${{ steps.vars.outputs.TAG }}
+          build-args: |
+            BUILD_COMMAND=${{ steps.vars.outputs.BUILD_COMMAND }}
+      
