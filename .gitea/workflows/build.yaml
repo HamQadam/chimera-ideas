@@ -26,6 +26,12 @@ jobs:
           username: ${{ secrets.REGISTRY_USERNAME }}
           password: ${{ secrets.REGISTRY_PASSWORD }}
 
+      - name: Log current ref
+        run: |
+          echo "CI_COMMIT_REF=$CI_COMMIT_REF"
+          echo "CI_REF=$CI_REF"
+          echo "CI_REF_NAME=$CI_REF_NAME"
+
       - name: Set Image Tag and Build Arg
         id: vars
         run: |
