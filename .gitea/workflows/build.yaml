@@ -39,4 +39,4 @@ jobs:
         with:
           context: .
           push: true
-          tags: registry.cityscape.ir/hamqadam-website:${{ steps.vars.outputs.TAG }}
+          tags: registry.cityscape.ir/chimera-ideas:${{ steps.vars.outputs.TAG }}
