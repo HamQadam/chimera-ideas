@@ -26,26 +26,22 @@ jobs:
           username: ${{ secrets.REGISTRY_USERNAME }}
           password: ${{ secrets.REGISTRY_PASSWORD }}
 
-      - name: Log current ref
-        run: |
-          echo "CI_COMMIT_REF=$CI_COMMIT_REF"
-          echo "CI_REF=$CI_REF"
-          echo "CI_REF_NAME=$CI_REF_NAME"
-
       - name: Set Image Tag and Build Arg
         id: vars
         run: |
-          if [[ "${CI_REF}" == "refs/heads/main" ]]; then
+          BRANCH_NAME=$(git rev-parse --abbrev-ref HEAD)
+          echo "Current branch is $BRANCH_NAME"
+
+          if [[ "$BRANCH_NAME" == "main" ]]; then
             echo "TAG=latest" >> $GITHUB_OUTPUT
             echo "BUILD_COMMAND=build:production" >> $GITHUB_OUTPUT
-          elif [[ "${CI_REF}" == "refs/heads/develop" ]]; then
+          elif [[ "$BRANCH_NAME" == "develop" ]]; then
             echo "TAG=staging" >> $GITHUB_OUTPUT
             echo "BUILD_COMMAND=build:staging" >> $GITHUB_OUTPUT
           else
             echo "TAG=dev" >> $GITHUB_OUTPUT
             echo "BUILD_COMMAND=build:dev" >> $GITHUB_OUTPUT
           fi
-      
 
       - name: Build and Push
         uses: docker/build-push-action@v5
@@ -55,4 +51,3 @@ jobs:
           tags: registry.cityscape.ir/chimera-ideas:${{ steps.vars.outputs.TAG }}
           build-args: |
             BUILD_COMMAND=${{ steps.vars.outputs.BUILD_COMMAND }}
-      
