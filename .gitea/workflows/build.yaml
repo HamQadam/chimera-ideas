@@ -12,7 +12,6 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    container: ghcr.io/catthehacker/ubuntu:full-latest
     steps:
       - name: Checkout code
         uses: actions/checkout@v3
