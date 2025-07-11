@@ -51,3 +51,7 @@ jobs:
           tags: registry.cityscape.ir/chimera-ideas:${{ steps.vars.outputs.TAG }}
           build-args: |
             BUILD_COMMAND=${{ steps.vars.outputs.BUILD_COMMAND }}
+          # Add the following lines to re-authenticate
+          registry: registry.cityscape.ir
+          username: ${{ secrets.REGISTRY_USERNAME }}
+          password: ${{ secrets.REGISTRY_PASSWORD }}
