@@ -12,6 +12,8 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    container:
+      image: node:20-slim
     steps:
       - name: Checkout code
         uses: actions/checkout@v3
