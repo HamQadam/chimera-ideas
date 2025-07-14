@@ -16,3 +16,7 @@ build
 .vscode
 .idea
 npm-debug.log*
+
+npm-debug.log
+Dockerfile
+.dockerignore

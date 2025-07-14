@@ -5,13 +5,11 @@ on:
     branches:
       - main
       - develop
-    tags:
-      - latest
-      - staging
 
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout code
         uses: actions/checkout@v3
@@ -45,9 +43,12 @@ jobs:
 
       - name: Build and Push
         uses: docker/build-push-action@v5
+        timeout-minutes: 20
         with:
           context: .
           push: true
           tags: registry.cityscape.ir/chimera-ideas:${{ steps.vars.outputs.TAG }}
           build-args: |
             BUILD_COMMAND=${{ steps.vars.outputs.BUILD_COMMAND }}
+          cache-from: type=registry,ref=registry.cityscape.ir/chimera-ideas:buildcache
+          cache-to: type=registry,ref=registry.cityscape.ir/chimera-ideas:buildcache,mode=max
