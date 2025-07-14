@@ -17,6 +17,7 @@ function App() {
         </a>
       </div>
       <h1>Vite + React new TEST 2...</h1>
+        some new words.
       <div className="card">
         <button onClick={() => setCount((count) => count + 1)}>
           count is {count}
