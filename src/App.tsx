@@ -1,6 +1,6 @@
 // src/App.tsx
 import { useState, useEffect, useRef, type FC, type FormEvent } from 'react';
-import './App.css'; // استایل‌ها را در این فایل قرار بده
+import 'styles/App.module.css'; // استایل‌ها را در این فایل قرار بده
 
 // تعریف انواع داده‌ای
 type Sender = 'user' | 'wizard';
