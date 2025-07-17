@@ -1,36 +1,111 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+// src/App.tsx
+import { useState, useEffect, useRef, type FC, type FormEvent } from 'react';
+import './App.css'; // استایل‌ها را در این فایل قرار بده
 
-function App() {
-  const [count, setCount] = useState(0)
-
-  return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React new TEST 2...</h1>
-        some new words.
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+// تعریف انواع داده‌ای
+type Sender = 'user' | 'wizard';
+interface Message {
+    sender: Sender;
+    text: string;
 }
 
-export default App
+// کامپوننت جادوگر (می‌تواند در فایل جداگانه‌ای باشد)
+const Wizard: FC<{ messages: Message[], onSendMessage: (msg: string) => void }> = ({ messages, onSendMessage }) => {
+    // ... کد کامپوننت Wizard از پاسخ قبلی دقیقا همینجاست ...
+    // ... هیچ تغییری لازم ندارد ...
+    const [input, setInput] = useState<string>('');
+    const messagesEndRef = useRef<HTMLDivElement>(null);
+
+    const scrollToBottom = () => {
+        messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    };
+
+    useEffect(scrollToBottom, [messages]);
+
+    const handleSend = (e: FormEvent) => {
+        e.preventDefault();
+        if (input.trim()) {
+            onSendMessage(input);
+            setInput('');
+        }
+    };
+
+    return (
+        <div className="wizardContainer">
+            <div className="wizardMessages">
+                {messages.map((msg, index) => (
+                    <div key={index} className={`message ${msg.sender}`}>
+                        {msg.text.split('\n').map((line, i) => <p key={i}>{line}</p>)}
+                    </div>
+                ))}
+                <div ref={messagesEndRef} />
+            </div>
+            <form onSubmit={handleSend} className="wizardForm">
+                <input type="text" value={input} onChange={(e) => setInput(e.target.value)} placeholder="اینجا بنویس..." className="wizardInput" />
+                <button type="submit" className="wizardButton">بفرست</button>
+            </form>
+        </div>
+    );
+};
+
+
+const App: FC = () => {
+    const [isWizardActive, setWizardActive] = useState<boolean>(false);
+    const [messages, setMessages] = useState<Message[]>([]);
+    const [isLoading, setIsLoading] = useState<boolean>(false);
+
+    useEffect(() => {
+        if (isWizardActive) {
+            setMessages([{ sender: 'wizard', text: 'فکر کردی این هم یکی دیگر از آن‌هاست؟\nآخرین باری که از چیزی کلافه شدی، کی بود؟' }]);
+        }
+    }, [isWizardActive]);
+
+    const handleSendMessage = async (userMessage: string) => {
+        const newMessages: Message[] = [...messages, { sender: 'user', text: userMessage }];
+        setMessages(newMessages);
+        setIsLoading(true);
+
+        try {
+            // *** تغییر کلیدی اینجاست ***
+            // ما دیگر به یک مسیر محلی، بلکه به سرور FastAPI خودمان درخواست می‌زنیم
+            const response = await fetch('https://stage.engine.cityscape.ir/chimera', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ complaint: userMessage }),
+            });
+
+            if (!response.ok) {
+                throw new Error('کائنات امروز پاسخگو نیست...');
+            }
+
+            const data = await response.json();
+            setMessages(prev => [...prev, { sender: 'wizard', text: data.reply }]);
+        } catch (error) {
+            const errorMessage = (error instanceof Error) ? error.message : 'یک خطای ناشناخته رخ داد.';
+            setMessages(prev => [...prev, { sender: 'wizard', text: errorMessage }]);
+        } finally {
+            setIsLoading(false);
+        }
+    };
+
+    if (!isWizardActive) {
+        return (
+            <div className="facadeContainer">
+                <h1>توانمندسازی خلاقیت تیمی</h1>
+                <p>ما پارادایم جدیدی در مدیریت ایده و پروژه خلق می‌کنیم.</p>
+                <button onClick={() => setWizardActive(true)} className="ctaButton">
+                    شروع کنید
+                </button>
+            </div>
+        );
+    }
+
+    return (
+        <div className="mainContainer">
+            <Wizard messages={messages} onSendMessage={handleSendMessage} />
+            {isLoading && <div className="loading">کائنات در حال زمزمه است...</div>}
+        </div>
+    );
+}
+
+export default App;

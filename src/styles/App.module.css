@@ -1,0 +1,128 @@
+/* styles/Home.module.css */
+
+.mainContainer, .facadeContainer {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    width: 100%;
+    background-color: #121212;
+    color: #e0e0e0;
+    font-family: sans-serif;
+    text-align: center;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.facadeContainer h1 {
+    font-size: 3rem;
+    color: #fff;
+}
+
+.facadeContainer p {
+    font-size: 1.2rem;
+    color: #b0b0b0;
+    margin-top: -10px;
+}
+
+.ctaButton {
+    margin-top: 30px;
+    padding: 15px 30px;
+    font-size: 1.1rem;
+    background-color: #6a3093;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+.ctaButton:hover {
+    transform: scale(1.05);
+    background-color: #a044ff;
+}
+
+.wizardContainer {
+    width: 100%;
+    max-width: 700px;
+    height: 80vh;
+    border: 1px solid #333;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    background-color: #1a1a1a;
+    box-shadow: 0 0 20px rgba(160, 68, 255, 0.2);
+}
+
+.wizardMessages {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.message {
+    padding: 10px 15px;
+    border-radius: 15px;
+    max-width: 70%;
+    line-height: 1.6;
+}
+
+.message p {
+    margin: 0;
+}
+
+.message.wizard {
+    background-color: #333;
+    color: #e0e0e0;
+    align-self: flex-start;
+    text-align: right;
+    border-bottom-left-radius: 0;
+}
+
+.message.user {
+    background-color: #6a3093;
+    color: white;
+    align-self: flex-end;
+    text-align: left;
+    border-bottom-right-radius: 0;
+}
+
+.wizardForm {
+    display: flex;
+    padding: 15px;
+    border-top: 1px solid #333;
+}
+
+.wizardInput {
+    flex-grow: 1;
+    background: transparent;
+    border: 1px solid #444;
+    border-radius: 5px;
+    color: white;
+    padding: 10px;
+    font-size: 1rem;
+}
+
+.wizardInput:focus {
+    outline: none;
+    border-color: #a044ff;
+}
+
+.wizardButton {
+    background-color: #6a3093;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    margin-right: 10px; /* RTL */
+    cursor: pointer;
+}
+
+.loading {
+    margin-top: 10px;
+    color: #a044ff;
+}
