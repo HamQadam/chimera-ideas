@@ -48,16 +48,8 @@ const Wizard: FC<{ messages: Message[], onSendMessage: (msg: string) => void }> 
     );
 };
 
-// یک نوع داده برای نگهداری اطلاعات تم‌ها
-type Themes = {
-    [key: string]: {
-        initial_message: string;
-    }
-};
 
 const App: FC = () => {
-    const [themes, setThemes] = useState<Themes | null>(null);
-    const [currentTheme, setCurrentTheme] = useState<string>('');
     const [isWizardActive, setWizardActive] = useState<boolean>(false);
     const [messages, setMessages] = useState<Message[]>([]);
     const [isLoading, setIsLoading] = useState<boolean>(false);
@@ -68,29 +60,7 @@ const App: FC = () => {
         }
     }, [isWizardActive]);
 
-    // در اولین بارگذاری، لیست تم‌ها را از بک‌اند می‌گیریم
-    useEffect(() => {
-        fetch('https://stage.engine.cityscape.ir/themes')
-            .then(res => res.json())
-            .then((data: Themes) => {
-                setThemes(data);
-                // یک تم تصادفی برای شروع انتخاب می‌کنیم
-                const availableThemes = Object.keys(data);
-                const randomTheme = availableThemes[Math.floor(Math.random() * availableThemes.length)];
-                setCurrentTheme(randomTheme);
-            });
-    }, []);
-
 // src/App.tsx -> inside the App component
-
-    // وقتی کاربر روی دکمه "شروع کنید" کلیک می‌کند
-    const handleStartWizard = () => {
-        if (themes && currentTheme) {
-            // پیام اولیه را بر اساس تم فعلی تنظیم می‌کنیم
-            setMessages([{ sender: 'wizard', text: themes[currentTheme].initial_message }]);
-            setWizardActive(true);
-        }
-    };
 
     const handleSendMessage = async (userMessage: string) => {
         const newMessages: Message[] = [...messages, { sender: 'user', text: userMessage }];
@@ -101,10 +71,7 @@ const App: FC = () => {
             const response = await fetch('https://stage.engine.cityscape.ir/chimera', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    complaint: userMessage,
-                    theme: currentTheme // <<-- این خط جدید است
-                }),
+                body: JSON.stringify({ complaint: userMessage }),
             });
 
             if (!response.ok) {
@@ -130,10 +97,10 @@ const App: FC = () => {
     if (!isWizardActive) {
         return (
             <div className="facadeContainer">
-                <h1>صندوقچه کیمِرا</h1>
-                <p>هر قفلی، با شکایتی گشوده می‌شود.</p>
-                <button onClick={handleStartWizard} className="ctaButton" disabled={!currentTheme}>
-                    {currentTheme ? "گشودن صندوقچه" : "در حال آماده‌سازی..."}
+                <h1>توانمندسازی خلاقیت تیمی</h1>
+                <p>ما پارادایم جدیدی در مدیریت ایده و پروژه خلق می‌کنیم.</p>
+                <button onClick={() => setWizardActive(true)} className="ctaButton">
+                    شروع کنید
                 </button>
             </div>
         );
