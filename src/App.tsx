@@ -68,7 +68,7 @@ const App: FC = () => {
         setIsLoading(true);
 
         try {
-            const response = await fetch('http://127.0.0.1:8000/chimera', {
+            const response = await fetch('https://stage.engine.cityscape.ir/chimera', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ complaint: userMessage }),
