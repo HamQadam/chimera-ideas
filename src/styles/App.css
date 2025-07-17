@@ -1,58 +1,85 @@
-/* styles/Home.module.css */
+/* src/App.css */
 
-.mainContainer, .facadeContainer {
+/*
+  قدم اول: وارد کردن فونت‌های لازم از کارگاه گوگل
+  فونت Lora برای تیترها (حس دست‌نوشته)
+  فونت Inter برای متن‌ها (خوانا و مدرن)
+*/
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Lora:wght@500&display=swap');
+
+/* متغیرهایی برای رنگ‌های اصلی طلسم ما */
+:root {
+    --background-parchment: #fdfaf5; /* رنگ کاغذ کاهی */
+    --text-ink: #3a352f;             /* رنگ جوهر تیره */
+    --accent-ruby: #8a3b3b;          /* رنگ یاقوتی برای تاکید */
+    --border-subtle: #ddd8cf;       /* رنگ حاشیه ظریف */
+    --wizard-bg: #f5f1e9;            /* پس‌زمینه پیام‌های جادوگر */
+}
+
+body {
+    margin: 0;
+    background-color: var(--background-parchment);
+    font-family: 'Inter', sans-serif; /* فونت اصلی و خوانا */
+    color: var(--text-ink);
+}
+
+/* کانتینر اصلی برای هر دو حالت (عادی و جادوگر) */
+.mainContainer,
+.facadeContainer {
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     height: 100vh;
     width: 100%;
-    background-color: #121212;
-    color: #e0e0e0;
-    font-family: sans-serif;
     text-align: center;
     padding: 20px;
     box-sizing: border-box;
 }
 
+/* استایل صفحه اولیه (نقاب روزمرگی) */
 .facadeContainer h1 {
-    font-size: 3rem;
-    color: #fff;
+    font-family: 'Lora', serif; /* فونت کاتبان برای تیترها */
+    font-size: 3.5rem;
+    color: var(--text-ink);
 }
 
 .facadeContainer p {
     font-size: 1.2rem;
-    color: #b0b0b0;
+    color: #6e6a64; /* جوهر کمی روشن‌تر */
     margin-top: -10px;
+    max-width: 500px;
 }
 
 .ctaButton {
     margin-top: 30px;
-    padding: 15px 30px;
+    padding: 12px 28px;
     font-size: 1.1rem;
-    background-color: #6a3093;
-    color: white;
+    font-weight: 500;
+    background-color: var(--text-ink);
+    color: var(--background-parchment);
     border: none;
     border-radius: 5px;
     cursor: pointer;
-    transition: transform 0.2s, background-color 0.2s;
+    transition: transform 0.2s ease;
 }
 
 .ctaButton:hover {
     transform: scale(1.05);
-    background-color: #a044ff;
 }
 
+/* استایل کانتینر جادوگر */
 .wizardContainer {
     width: 100%;
     max-width: 700px;
-    height: 80vh;
-    border: 1px solid #333;
-    border-radius: 10px;
+    height: 85vh;
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
     display: flex;
     flex-direction: column;
-    background-color: #1a1a1a;
-    box-shadow: 0 0 20px rgba(160, 68, 255, 0.2);
+    background-color: white;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    transition: all 0.5s ease-in-out;
 }
 
 .wizardMessages {
@@ -64,65 +91,73 @@
     gap: 15px;
 }
 
+/* استایل کلی پیام‌ها */
 .message {
-    padding: 10px 15px;
-    border-radius: 15px;
-    max-width: 70%;
+    padding: 12px 18px;
+    border-radius: 18px;
+    max-width: 75%;
     line-height: 1.6;
+    text-align: right;
 }
 
 .message p {
     margin: 0;
 }
 
+/* پیام‌های جادوگر (پاسخ کیمِرا) */
 .message.wizard {
-    background-color: #333;
-    color: #e0e0e0;
+    background-color: var(--wizard-bg);
+    color: var(--text-ink);
     align-self: flex-start;
-    text-align: right;
-    border-bottom-left-radius: 0;
+    border-bottom-left-radius: 4px;
 }
 
+/* پیام‌های کاربر */
 .message.user {
-    background-color: #6a3093;
+    background-color: var(--accent-ruby);
     color: white;
     align-self: flex-end;
-    text-align: left;
-    border-bottom-right-radius: 0;
+    border-bottom-right-radius: 4px;
 }
 
+/* فرم ورود متن */
 .wizardForm {
     display: flex;
     padding: 15px;
-    border-top: 1px solid #333;
+    border-top: 1px solid var(--border-subtle);
 }
 
 .wizardInput {
     flex-grow: 1;
     background: transparent;
-    border: 1px solid #444;
-    border-radius: 5px;
-    color: white;
+    border: none;
+    color: var(--text-ink);
     padding: 10px;
     font-size: 1rem;
+    font-family: 'Inter', sans-serif;
 }
 
 .wizardInput:focus {
     outline: none;
-    border-color: #a044ff;
 }
 
 .wizardButton {
-    background-color: #6a3093;
-    color: white;
+    background-color: transparent;
+    color: var(--accent-ruby);
+    font-weight: 500;
     border: none;
     padding: 10px 20px;
     border-radius: 5px;
-    margin-right: 10px; /* RTL */
     cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.wizardButton:hover {
+    background-color: #fceeee;
 }
 
 .loading {
     margin-top: 10px;
-    color: #a044ff;
+    color: var(--accent-ruby);
+    font-size: 0.9rem;
 }
