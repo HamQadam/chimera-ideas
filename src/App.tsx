@@ -60,15 +60,15 @@ const App: FC = () => {
         }
     }, [isWizardActive]);
 
+// src/App.tsx -> inside the App component
+
     const handleSendMessage = async (userMessage: string) => {
         const newMessages: Message[] = [...messages, { sender: 'user', text: userMessage }];
         setMessages(newMessages);
         setIsLoading(true);
 
         try {
-            // *** تغییر کلیدی اینجاست ***
-            // ما دیگر به یک مسیر محلی، بلکه به سرور FastAPI خودمان درخواست می‌زنیم
-            const response = await fetch('https://stage.engine.cityscape.ir/chimera', {
+            const response = await fetch('http://127.0.0.1:8000/chimera', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ complaint: userMessage }),
@@ -78,8 +78,14 @@ const App: FC = () => {
                 throw new Error('کائنات امروز پاسخگو نیست...');
             }
 
-            const data = await response.json();
-            setMessages(prev => [...prev, { sender: 'wizard', text: data.reply }]);
+            // حالا دیتا یک آبجکت با کلیدهای title و description است
+            const data: { title: string, description: string } = await response.json();
+
+            // ما پاسخ را به شکل دلخواه خودمان فرمت می‌کنیم
+            const formattedReply = `${data.title}\n\n${data.description}`;
+
+            setMessages(prev => [...prev, { sender: 'wizard', text: formattedReply }]);
+
         } catch (error) {
             const errorMessage = (error instanceof Error) ? error.message : 'یک خطای ناشناخته رخ داد.';
             setMessages(prev => [...prev, { sender: 'wizard', text: errorMessage }]);
